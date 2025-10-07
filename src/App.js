@@ -7,7 +7,19 @@ import InvisibleSquare from './components/InvisibleSquare';
 
 function App() {
   const bounds = [[0, 0], [4563, 7062]];
-  const isDev = true;
+  const isDev = false;
+
+  const areas = [
+    {
+      id: 1,
+      position: [3040, 6584],
+      width: 90,
+      height: 342,
+      title: 'Event 1',
+      description: 'This is the first event area',
+      videoLink: null
+    },
+  ];
 
   return (
     <div className="App">
@@ -23,9 +35,10 @@ function App() {
           url={mapImage}
           bounds={bounds}
         />
+        {areas.map((area) => (
+          <InvisibleSquare key={area.id} data={area} isDev={isDev} />
+        ))}
       </MapContainer>
-      
-      <InvisibleSquare isDev={isDev} />
     </div>
   );
 }
