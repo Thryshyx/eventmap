@@ -19,16 +19,13 @@ function App() {
         crs={L.CRS.Simple}
         maxZoom={3}
         minZoom={-2}>
-        <div className='map-container'>
-          <InvisibleSquare isDev={isDev} />
-          <ImageOverlay
-            url={mapImage}
-            bounds={bounds}
-          />
-        </div>
-
+        <ImageOverlay
+          url={mapImage}
+          bounds={bounds}
+        />
       </MapContainer>
       
+      <InvisibleSquare isDev={isDev} />
     </div>
   );
 }

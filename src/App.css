@@ -3,10 +3,6 @@
   height: 100vh;
 }
 
-.map-container {
-  position: relative;
-}
-
 .invisible-square {
   position: absolute;
   top: 665px;
@@ -15,6 +11,7 @@
   height: 236px;
   cursor: pointer;
   border: 5px solid red;
+  z-index: 100000000;
 }
 
 .invisible-square.dev-mode {
