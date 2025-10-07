@@ -1,23 +1,26 @@
-import logo from './logo.svg';
 import './App.css';
+import { MapContainer, ImageOverlay } from 'react-leaflet';
+import 'leaflet/dist/leaflet.css';
+import L from 'leaflet';
+import mapImage from './map.png';
 
 function App() {
+  const bounds = [[0, 0], [4563, 7062]];
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      <MapContainer
+        className='map'
+        center={[500, 500]}
+        zoom={0}
+        scrollWheelZoom={true}
+        crs={L.CRS.Simple}
+        maxZoom={3}
+        minZoom={-2}>
+        <ImageOverlay
+          url={mapImage}
+          bounds={bounds}
+        />
+      </MapContainer>
     </div>
   );
 }
