@@ -2,7 +2,25 @@ import { Marker } from 'react-leaflet';
 import { useState, useRef, useEffect } from 'react';
 import L from 'leaflet';
 
-export default function InvisibleSquare({ data, isDev }) {
+function getZoom(zoom){
+  console.log("zoom", zoom);
+  switch(zoom){
+    case -2:
+      return 1;
+    case -1:
+      return 2;
+    case 0:
+      return 4;
+    case 1:
+      return 8;
+    case 2:
+      return 16;
+    case 3:
+      return 32;
+  }
+}
+
+export default function InvisibleSquare({ data, isDev, zoom }) {
   const { position: initialPosition, width: initialWidth, height: initialHeight, title, description } = data;
   
   const [showPopup, setShowPopup] = useState(false);
@@ -13,6 +31,13 @@ export default function InvisibleSquare({ data, isDev }) {
   const dragOffset = useRef({ x: 0, y: 0 });
   const resizeStart = useRef({ x: 0, y: 0, width: 0, height: 0, position: [0, 0] });
   const mapRef = useRef(null);
+
+  useEffect(() => {
+    const realZoom = getZoom(zoom);
+    const newWidth = initialWidth * realZoom;
+    const newHeight = initialHeight * realZoom;
+    setSize({ width: newWidth, height: newHeight });
+  }, [zoom]);
 
   useEffect(() => {
     if (!isDev) return;
@@ -56,7 +81,7 @@ export default function InvisibleSquare({ data, isDev }) {
       document.removeEventListener('mousemove', handleMouseMove);
       document.removeEventListener('mouseup', handleMouseUp);
     };
-  }, [isDev, isDragging, isResizing, position, size]);
+  }, [isDev, isDragging, isResizing, position, size, zoom]);
 
   const customDivIcon = L.divIcon({
     className: 'custom-invisible-square',
@@ -112,7 +137,7 @@ export default function InvisibleSquare({ data, isDev }) {
       }
     }
   } : {
-    mouseover: () => setShowPopup(true),
+    mousedown: () => setShowPopup(showPopup),
     mouseout: () => setShowPopup(false)
   };
 
